@@ -1,0 +1,7 @@
+inaturalist_data_modeling:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/database.db
+      threads: 4

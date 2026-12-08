@@ -1,0 +1,54 @@
+# Observations
+
+| Column | Type |
+|---|---|
+| gbifID | bigint |
+| datasetKey | varchar |
+| occurrenceID | varchar |
+| kingdom | varchar |
+| phylum | varchar |
+| class | varchar |
+| order | varchar |
+| family | varchar |
+| genus | varchar |
+| species | varchar |
+| infraspecificEpithet | varchar |
+| taxonRank | varchar |
+| scientificName | varchar |
+| verbatimScientificName | varchar |
+| verbatimScientificNameAuthorship | varchar |
+| countryCode | varchar |
+| locality | varchar |
+| stateProvince | varchar |
+| occurrenceStatus | varchar |
+| individualCount | varchar |
+| publishingOrgKey | varchar |
+| decimalLatitude | double |
+| decimalLongitude | double |
+| coordinateUncertaintyInMeters | double |
+| coordinatePrecision | varchar |
+| elevation | varchar |
+| elevationAccuracy | varchar |
+| depth | varchar |
+| depthAccuracy | varchar |
+| eventDate | varchar |
+| day | bigint |
+| month | bigint |
+| year | bigint |
+| taxonKey | varchar |
+| speciesKey | varchar |
+| basisOfRecord | varchar |
+| institutionCode | varchar |
+| collectionCode | varchar |
+| catalogNumber | bigint |
+| recordNumber | varchar |
+| identifiedBy | varchar |
+| dateIdentified | timestamp |
+| license | varchar |
+| rightsHolder | varchar |
+| recordedBy | varchar |
+| typeStatus | varchar |
+| establishmentMeans | varchar |
+| lastInterpreted | timestamp with time zone |
+| mediaType | varchar |
+| issue | varchar |
