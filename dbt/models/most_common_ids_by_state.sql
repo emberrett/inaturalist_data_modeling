@@ -2,7 +2,7 @@ SELECT
     stateProvince as state,
     species as most_common_id
 FROM
-    {{ source('duckdb', 'observations') }}
+    {{ source('duckdb', 'gbif__inaturalist_observations') }}
 WHERE
     species IS NOT NULL
 GROUP BY

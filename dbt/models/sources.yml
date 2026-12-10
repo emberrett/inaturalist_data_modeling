@@ -2,6 +2,265 @@ version: 2
 
 sources:
   - name: duckdb
+    description: "Raw data loaded from GBIF iNaturalist exports and the Catalogue of Life into the project DuckDB database."
     schema: main
     tables:
-      - name: observations
+      - name: gbif__inaturalist_observations
+        description: "iNaturalist observations exported by GBIF. The table is intended to contain Research Grade observations from the United States."
+        columns:
+          - name: gbifID
+            data_type: bigint
+            description: "GBIF occurrence identifier."
+          - name: datasetKey
+            data_type: varchar
+            description: "Identifier for the GBIF dataset."
+          - name: occurrenceID
+            data_type: varchar
+            description: "Occurrence identifier used by the source."
+          - name: kingdom
+            data_type: varchar
+          - name: phylum
+            data_type: varchar
+          - name: class
+            data_type: varchar
+          - name: order
+            data_type: varchar
+          - name: family
+            data_type: varchar
+          - name: genus
+            data_type: varchar
+          - name: species
+            data_type: varchar
+          - name: infraspecificEpithet
+            data_type: varchar
+          - name: taxonRank
+            data_type: varchar
+          - name: scientificName
+            data_type: varchar
+          - name: verbatimScientificName
+            data_type: varchar
+          - name: verbatimScientificNameAuthorship
+            data_type: varchar
+          - name: countryCode
+            data_type: varchar
+          - name: locality
+            data_type: varchar
+          - name: stateProvince
+            data_type: varchar
+          - name: occurrenceStatus
+            data_type: varchar
+          - name: individualCount
+            data_type: varchar
+          - name: publishingOrgKey
+            data_type: varchar
+          - name: decimalLatitude
+            data_type: double
+          - name: decimalLongitude
+            data_type: double
+          - name: coordinateUncertaintyInMeters
+            data_type: double
+          - name: coordinatePrecision
+            data_type: varchar
+          - name: elevation
+            data_type: varchar
+          - name: elevationAccuracy
+            data_type: varchar
+          - name: depth
+            data_type: varchar
+          - name: depthAccuracy
+            data_type: varchar
+          - name: eventDate
+            data_type: varchar
+          - name: day
+            data_type: bigint
+          - name: month
+            data_type: bigint
+          - name: year
+            data_type: bigint
+          - name: taxonKey
+            data_type: varchar
+          - name: speciesKey
+            data_type: varchar
+          - name: basisOfRecord
+            data_type: varchar
+          - name: institutionCode
+            data_type: varchar
+          - name: collectionCode
+            data_type: varchar
+          - name: catalogNumber
+            data_type: bigint
+          - name: recordNumber
+            data_type: varchar
+          - name: identifiedBy
+            data_type: varchar
+          - name: dateIdentified
+            data_type: timestamp
+          - name: license
+            data_type: varchar
+          - name: rightsHolder
+            data_type: varchar
+          - name: recordedBy
+            data_type: varchar
+          - name: typeStatus
+            data_type: varchar
+          - name: establishmentMeans
+            data_type: varchar
+          - name: lastInterpreted
+            data_type: "timestamp with time zone"
+          - name: mediaType
+            data_type: varchar
+          - name: issue
+            data_type: varchar
+
+      - name: col__name_usage
+        description: "Catalogue of Life name usage records loaded from the col__name_usage TSV export. Column names have the 'col:' or 'clb:' prefix removed during initialization."
+        columns:
+          - name: ID
+            data_type: varchar
+            description: "Catalogue of Life name usage identifier."
+          - name: alternativeID
+            data_type: varchar
+          - name: nameAlternativeID
+            data_type: varchar
+          - name: sourceID
+            data_type: bigint
+          - name: parentID
+            data_type: varchar
+          - name: basionymID
+            data_type: varchar
+          - name: status
+            data_type: varchar
+          - name: scientificName
+            data_type: varchar
+          - name: authorship
+            data_type: varchar
+          - name: rank
+            data_type: varchar
+          - name: notho
+            data_type: varchar
+          - name: originalSpelling
+            data_type: varchar
+          - name: uninomial
+            data_type: varchar
+          - name: genericName
+            data_type: varchar
+          - name: infragenericEpithet
+            data_type: varchar
+          - name: specificEpithet
+            data_type: varchar
+          - name: infraspecificEpithet
+            data_type: varchar
+          - name: cultivarEpithet
+            data_type: varchar
+          - name: combinationAuthorship
+            data_type: varchar
+          - name: combinationAuthorshipID
+            data_type: varchar
+          - name: combinationExAuthorship
+            data_type: varchar
+          - name: combinationExAuthorshipID
+            data_type: varchar
+          - name: combinationAuthorshipYear
+            data_type: varchar
+          - name: basionymAuthorship
+            data_type: varchar
+          - name: basionymAuthorshipID
+            data_type: varchar
+          - name: basionymExAuthorship
+            data_type: varchar
+          - name: basionymExAuthorshipID
+            data_type: varchar
+          - name: basionymAuthorshipYear
+            data_type: varchar
+          - name: namePhrase
+            data_type: varchar
+          - name: nameReferenceID
+            data_type: varchar
+          - name: namePublishedInYear
+            data_type: varchar
+          - name: namePublishedInPage
+            data_type: varchar
+          - name: namePublishedInPageLink
+            data_type: varchar
+          - name: gender
+            data_type: varchar
+          - name: genderAgreement
+            data_type: varchar
+          - name: etymology
+            data_type: varchar
+          - name: code
+            data_type: varchar
+          - name: nameStatus
+            data_type: varchar
+          - name: accordingToID
+            data_type: varchar
+          - name: accordingToPage
+            data_type: varchar
+          - name: accordingToPageLink
+            data_type: varchar
+          - name: referenceID
+            data_type: varchar
+          - name: scrutinizer
+            data_type: varchar
+          - name: scrutinizerID
+            data_type: varchar
+          - name: scrutinizerDate
+            data_type: date
+          - name: extinct
+            data_type: boolean
+          - name: temporalRangeStart
+            data_type: varchar
+          - name: temporalRangeEnd
+            data_type: varchar
+          - name: environment
+            data_type: varchar
+          - name: species
+            data_type: varchar
+          - name: section
+            data_type: varchar
+          - name: subgenus
+            data_type: varchar
+          - name: genus
+            data_type: varchar
+          - name: subtribe
+            data_type: varchar
+          - name: tribe
+            data_type: varchar
+          - name: subfamily
+            data_type: varchar
+          - name: family
+            data_type: varchar
+          - name: superfamily
+            data_type: varchar
+          - name: suborder
+            data_type: varchar
+          - name: order
+            data_type: varchar
+          - name: subclass
+            data_type: varchar
+          - name: class
+            data_type: varchar
+          - name: subphylum
+            data_type: varchar
+          - name: phylum
+            data_type: varchar
+          - name: kingdom
+            data_type: varchar
+          - name: ordinal
+            data_type: varchar
+          - name: branchLength
+            data_type: varchar
+          - name: link
+            data_type: varchar
+          - name: nameRemarks
+            data_type: varchar
+          - name: remarks
+            data_type: varchar
+          - name: modified
+            data_type: varchar
+          - name: modifiedBy
+            data_type: varchar
+          - name: merged
+            data_type: boolean
+          - name: taxGroup
+            data_type: varchar

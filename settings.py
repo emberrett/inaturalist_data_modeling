@@ -1,3 +1,5 @@
-OBSERVATIONS_CSV_PATH = "data/inaturalist_observations.csv"
-OBSERVATIONS_TABLE_NAME = "observations"
+OBSERVATIONS_CSV_PATH = "data/gbif__inaturalist_observations.csv"
+OBSERVATIONS_TABLE_NAME = "gbif__inaturalist_observations"
+COL_NAME_USAGE_TSV_PATH = "data/col__name_usage.tsv"
+COL_NAME_USAGE_TABLE_NAME = "col__name_usage"
 DB_PATH = "data/database.db"
