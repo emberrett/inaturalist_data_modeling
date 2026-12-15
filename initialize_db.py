@@ -4,6 +4,10 @@ from logging_config import configure_logging
 from settings import (
     COL_NAME_USAGE_TABLE_NAME,
     COL_NAME_USAGE_TSV_PATH,
+    COL_VERNACULAR_NAME_TABLE_NAME,
+    COL_VERNACULAR_NAME_TSV_PATH,
+    COL_DISTRIBUTION_TABLE_NAME,
+    COL_DISTRIBUTION_TSV_PATH,
     OBSERVATIONS_CSV_PATH,
     OBSERVATIONS_TABLE_NAME,
     DB_PATH,
@@ -49,38 +53,38 @@ with duckdb.connect(DB_PATH) as conn:
 
     # logging.info(f"Non-US states removed from table '{OBSERVATIONS_TABLE_NAME}'")
 
-    ### CATALOGUE OF LIFE NAME USAGE TABLE ###
-    logging.info(
-        f"Creating table '{COL_NAME_USAGE_TABLE_NAME}' from TSV file '{COL_NAME_USAGE_TSV_PATH}'"
-    )
-    conn.execute(f"""CREATE OR REPLACE TABLE {COL_NAME_USAGE_TABLE_NAME} AS
-        SELECT * FROM read_csv(
-            '{COL_NAME_USAGE_TSV_PATH}',
-            delim = '\t',
-            header = true,
-            sample_size = -1   
-            );""")
-
-    columns = [
-        row[0]
-        for row in conn.execute(f"DESCRIBE {COL_NAME_USAGE_TABLE_NAME}").fetchall()
-    ]
-
     def quote_identifier(name):
         return '"' + name.replace('"', '""') + '"'
 
-    selects = [
-        f"{quote_identifier(old_name)} AS "
-        f"{quote_identifier(old_name.rsplit(':', 1)[-1])}"
-        for old_name in columns
-    ]
+    def load_col_table(table_name, tsv_path):
+        logging.info(f"Creating table '{table_name}' from TSV file '{tsv_path}'")
+        conn.execute(f"""CREATE OR REPLACE TABLE {table_name} AS
+            SELECT * FROM read_csv(
+                '{tsv_path}',
+                delim = '\t',
+                header = true,
+                sample_size = -1
+                );""")
 
-    logging.info(
-        f"Renaming columns in table '{COL_NAME_USAGE_TABLE_NAME}' to remove 'col:' prefix"
-    )
-    conn.execute(f"""CREATE OR REPLACE TABLE {COL_NAME_USAGE_TABLE_NAME} AS
-        SELECT
-            {", ".join(selects)}
-        FROM {COL_NAME_USAGE_TABLE_NAME};""")
-    
-    logging.info(f"Table '{COL_NAME_USAGE_TABLE_NAME}' created successfully.")
+        columns = [
+            row[0] for row in conn.execute(f"DESCRIBE {table_name}").fetchall()
+        ]
+        selects = [
+            f"{quote_identifier(old_name)} AS "
+            f"{quote_identifier(old_name.rsplit(':', 1)[-1])}"
+            for old_name in columns
+        ]
+
+        logging.info(
+            f"Renaming columns in table '{table_name}' to remove 'col:' prefix"
+        )
+        conn.execute(f"""CREATE OR REPLACE TABLE {table_name} AS
+            SELECT
+                {", ".join(selects)}
+            FROM {table_name};""")
+        logging.info(f"Table '{table_name}' created successfully.")
+
+    ### CATALOGUE OF LIFE TABLES ###
+    load_col_table(COL_NAME_USAGE_TABLE_NAME, COL_NAME_USAGE_TSV_PATH)
+    load_col_table(COL_VERNACULAR_NAME_TABLE_NAME, COL_VERNACULAR_NAME_TSV_PATH)
+    load_col_table(COL_DISTRIBUTION_TABLE_NAME, COL_DISTRIBUTION_TSV_PATH)
