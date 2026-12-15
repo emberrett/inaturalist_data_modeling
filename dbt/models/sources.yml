@@ -264,3 +264,73 @@ sources:
             data_type: boolean
           - name: taxGroup
             data_type: varchar
+
+      - name: col__vernacular_name
+        description: "Catalogue of Life vernacular name records loaded from the col__vernacular_name TSV export. Column names have the 'col:' or 'clb:' prefix removed during initialization."
+        columns:
+          - name: taxonID
+            data_type: varchar
+          - name: sourceID
+            data_type: bigint
+          - name: name
+            data_type: varchar
+          - name: transliteration
+            data_type: varchar
+          - name: language
+            data_type: varchar
+          - name: preferred
+            data_type: varchar
+          - name: country
+            data_type: varchar
+          - name: area
+            data_type: varchar
+          - name: sex
+            data_type: varchar
+          - name: referenceID
+            data_type: varchar
+          - name: remarks
+            data_type: varchar
+          - name: modified
+            data_type: varchar
+          - name: modifiedBy
+            data_type: varchar
+          - name: merged
+            data_type: boolean
+
+      - name: col__distribution
+        description: "Catalogue of Life distribution records loaded from the col__distribution TSV export. Column names have the 'col:' or 'clb:' prefix removed during initialization."
+        columns:
+          - name: taxonID
+            data_type: varchar
+          - name: sourceID
+            data_type: bigint
+          - name: areaID
+            data_type: varchar
+          - name: area
+            data_type: varchar
+          - name: gazetteer
+            data_type: varchar
+          - name: establishmentMeans
+            data_type: varchar
+          - name: degreeOfEstablishment
+            data_type: varchar
+          - name: pathway
+            data_type: varchar
+          - name: threatStatus
+            data_type: varchar
+          - name: year
+            data_type: bigint
+          - name: season
+            data_type: varchar
+          - name: lifeStage
+            data_type: varchar
+          - name: referenceID
+            data_type: varchar
+          - name: remarks
+            data_type: varchar
+          - name: modified
+            data_type: varchar
+          - name: modifiedBy
+            data_type: varchar
+          - name: merged
+            data_type: boolean
