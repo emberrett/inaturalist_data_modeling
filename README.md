@@ -1,4 +1,4 @@
-# iNaturalist Species Co-occurrence Modeling
+# iNaturalist Data Modeling
 
 This project combines various data sources to model ecological patterns across species and regions.
 
